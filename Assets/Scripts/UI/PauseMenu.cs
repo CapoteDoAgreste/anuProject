@@ -38,6 +38,7 @@ public class PauseMenu : MonoBehaviour
     public void PauseGame()
     {
         Cursor.lockState = CursorLockMode.None;
+        Cursor.visible = true;
         pauseMenu.SetActive(true);
         Time.timeScale = 0f;
         Debug.Log("IsPaused");
@@ -49,7 +50,13 @@ public class PauseMenu : MonoBehaviour
         pauseMenu.SetActive(false);
         Time.timeScale = 1f;
         Cursor.lockState = CursorLockMode.Locked;
+        Cursor.visible = false;
         Debug.Log("NotPaused");
         isPaused = false;
+    }
+
+    public void Quit()
+    {
+        Application.Quit();
     }
 }

@@ -6,7 +6,8 @@ public class playerMove : MonoBehaviour
 {
     private CharacterController controller;
     public bool onLight = true;
-    public float moveSpd = 7.5f;
+    public bool slowed = false;
+    public float moveSpd = 5f;
     public float gravity = -9.8f;
     public Camera playerCamera;
     public float lookSpeed = 2.0f;
