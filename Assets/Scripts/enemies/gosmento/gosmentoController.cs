@@ -147,4 +147,12 @@ public class gosmentoController : MonoBehaviour
             Destroy(gameObject);
         }
     }
+
+    void OnTriggerEnter(Collider other)
+    {
+        if (other.gameObject.tag == "light")
+        {
+            Destroy(gameObject);
+        }
+    }
 }
