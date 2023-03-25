@@ -5,14 +5,13 @@ using UnityEngine.SceneManagement;
 
 public class MenuScripts : MonoBehaviour
 {
-    public GameObject Menu;
-    public GameObject Options;
+    public GameObject MainMenu;
+    public GameObject OptionsMenu;
 
     public void Start()
     {
-        Menu = GameObject.Find("mainMenu");
-        Options = GameObject.Find("mainMenu");
-        Options.SetActive(false);
+        MainMenu = GameObject.Find("mainMenu");
+        OptionsMenu = GameObject.Find("mainMenu");
     }
 
     public void StartGame()
