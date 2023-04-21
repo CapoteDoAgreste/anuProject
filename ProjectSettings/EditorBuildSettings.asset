@@ -6,6 +6,9 @@ EditorBuildSettings:
   serializedVersion: 2
   m_Scenes:
   - enabled: 1
+    path: Assets/Scenes/HistoryScenes/initialCutscene.unity
+    guid: 1536453d876461f49b2395afcafe7930
+  - enabled: 1
     path: Assets/Scenes/mainMenu.unity
     guid: 8115e029bdd0b1240864fc9576fe95fb
   - enabled: 1

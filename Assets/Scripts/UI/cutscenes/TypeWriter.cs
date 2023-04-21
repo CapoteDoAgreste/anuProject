@@ -10,40 +10,46 @@ public class TypeWriter : MonoBehaviour
     public string[] fullText = {"testText1","testText2","testText3","testText4"};
     public string currentText = "";
     public int index = 0;
-    private bool typing = false;
+    private bool typing = true;
+    private Coroutine typeCoroutine;
 
     private void Start()
     {
-        StartCoroutine(Type());
+        typeCoroutine = StartCoroutine(Type());
     }
 
-    private void Update() {
-        if(Input.GetKeyDown(KeyCode.Escape)){
-            if(typing){
+    private void Update()
+    {
+        if (Input.anyKeyDown)
+        {
+            if (typing)
+            {
                 typing = false;
-            }else{
-                currentText = "";
-                StartCoroutine(Type());
-                if(index+1<fullText.Length){
-                    index++;
-                }
+                StopCoroutine(typeCoroutine);
+                currentText = fullText[index];
+                textMesh.text = currentText;
+            }
+            else
+            {
                 typing = true;
+                currentText = "";
+                index = (index + 1) % fullText.Length;
+                typeCoroutine = StartCoroutine(Type());
             }
         }
     }
 
     IEnumerator Type()
     {
-
         foreach (char c in fullText[index])
         {
-            typing = true;
             currentText += c;
             textMesh.text = currentText;
-            yield return new WaitForSeconds(delay);
+            if (typing)
+            {
+                yield return new WaitForSeconds(delay);
+            }
         }
-
-        typing = false;
     }
 
     public bool IsTyping()
