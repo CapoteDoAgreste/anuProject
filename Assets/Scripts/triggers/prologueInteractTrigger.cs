@@ -9,6 +9,7 @@ public class prologueInteractTrigger : MonoBehaviour
     public bool enabled = false;
     public float maxDistance = 2f;
     public GameObject player;
+    public GameObject Trigger;
 
     private void Start() 
     {
@@ -20,9 +21,8 @@ public class prologueInteractTrigger : MonoBehaviour
         Ray ray = Camera.main.ScreenPointToRay(Input.mousePosition);
         RaycastHit hit;
 
-        if(Input.GetKeyDown(KeyCode.E))
-        {
-            if (Physics.Raycast(ray, out hit) && hit.collider.gameObject == gameObject)
+        
+           if (Physics.Raycast(ray, out hit) && hit.collider.gameObject == Trigger)
                 {
                     if (Vector3.Distance(transform.position, player.transform.position) <= maxDistance)
                     {
@@ -35,6 +35,5 @@ public class prologueInteractTrigger : MonoBehaviour
                         }
                     }
                 }
-        }
     }
 }
